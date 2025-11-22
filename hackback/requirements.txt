@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pymongo
+requests
+python-multipart
+librosa
+numpy
+joblib

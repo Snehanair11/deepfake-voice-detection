@@ -1,0 +1,143 @@
+:root{
+  --bg1: #b2d3f6;   /* blue-gray */
+  --bg2: #fdbce8;   /* pink tint */
+  --bg3: #b2d3f6;   /* gray */
+  --panel: rgba(255,255,255,0.14);
+  --accent: #5b8cff;
+  --accent2: #673ab0;
+  --muted: #9aa4b2;
+  --bluebox: #062582;
+  --radius: 16px;
+  font-family: Inter, system-ui, Arial, sans-serif;
+}
+
+/* page background gradient (blue → pink → gray) */
+html,body{ height:100%; margin:0; background: linear-gradient(135deg,var(--bg1), var(--bg2) 45%, var(--bg3) 100%); color:#071029; overflow:auto; }
+
+/* animated elements layer */
+
+
+@keyframes floatMove {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(16px,-18px) rotate(6deg); }
+  50% { transform: translate(32px,0) rotate(-6deg); }
+  75% { transform: translate(16px,18px) rotate(4deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+/* header */
+.topbar{ text-align:center; padding:20px 12px 4px 12px; z-index:2; position:relative; }
+.title{ margin:0; font-size:34px; color:var(--accent2); text-shadow: 0 6px 22px rgba(186, 145, 252, 0.12); font-weight:800; }
+.subtitle{ font-size:14px; color:var(--muted); margin-top:6px; }
+
+/* main grid */
+.app{ max-width:1200px; margin:18px auto 36px; padding:0 18px; z-index:1; position:relative; box-sizing:border-box; }
+
+/* top row */
+.top-row{ display:flex; gap:24px; align-items:start; justify-content:space-between; }
+
+/* panels */
+.panel{ flex:1; background:var(--panel); padding:18px; border-radius:var(--radius); box-shadow: 0 14px 40px rgba(5,12,32,0.06); border:1px solid rgba(255,255,255,0.04); min-width:280px; }
+.left{ margin-right:12px; }
+.right{ margin-left:12px; }
+
+.panel h2{ margin:0 0 8px 0; font-size:18px; color:#08203a; }
+
+/* file input button style */
+input[type="file"]{ display:block; margin-top:8px; }
+.controls{ display:flex; gap:10px; align-items:center; }
+
+/* waveform */
+.wave{ width:100%; height:120px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border-radius:10px; margin-top:12px; }
+.wave canvas{ width:100%; height:100%; }
+
+/* center glowing upload box (style 2) */
+.center-box{ margin:28px auto; width:70%; border-radius:24px; padding:22px; background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06)); backdrop-filter: blur(10px); box-shadow: 0 18px 50px rgba(90,70,160,0.12); text-align:center; border:1px solid rgba(255,255,255,0.06); }
+.center-box h3{ margin:0 0 12px 0; color:#05203a; font-size:20px; }
+.choose-row{ display:flex; gap:18px; justify-content:center; margin-bottom:12px; color:var(--muted); }
+.file-info{ margin-top:10px; }
+.center-actions{ margin-top:12px; display:flex; gap:12px; justify-content:center; align-items:center; }
+
+/* upload status text */
+.muted{ color:var(--muted); font-size:13px; }
+
+/* timeline */
+.timeline-section{ margin-top:18px; }
+.timeline-card{ background:var(--panel); border-radius:14px; padding:14px; box-shadow:0 14px 40px rgba(6,14,30,0.06); }
+.timeline-entries{ max-height:160px; overflow:auto; margin-bottom:12px; }
+.timeline-entry{ padding:8px 10px; border-bottom:1px solid rgba(0,0,0,0.03); color:#07203a; font-size:13px; }
+.timeline-bar-wrap{ height:10px; background:rgba(0,0,0,0.05); border-radius:999px; overflow:hidden; }
+.timeline-bar{ height:100%; width:0%; background: linear-gradient(90deg,var(--accent),var(--accent2)); transition:width 0.2s linear; }
+
+/* permission popup (dark blue box, high z-index) */
+.overlay{ position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background: rgba(0,0,0,0.6); z-index:99999; }
+.perm-box{ width:380px; background:var(--bluebox); color:white; padding:22px; border-radius:12px; box-shadow:0 22px 60px rgba(6,12,36,0.6); text-align:center; }
+.perm-actions{ display:flex; gap:12px; justify-content:center; margin-top:10px; }
+.btn{ padding:9px 14px; border-radius:10px; border:0; cursor:pointer; font-weight:700; }
+.btn.primary{ background: linear-gradient(90deg,var(--accent),var(--accent2)); color:white; }
+.btn.allow{ background:white; color:var(--bluebox); padding:8px 14px; border-radius:10px; }
+
+/* small utilities */
+.filename{ color:#0b2435; font-size:14px; margin-top:8px; }
+.small{ font-size:12px; color:var(--muted); }
+.footer{ text-align:center; color:var(--muted); margin-top:18px; font-size:13px; }
+.hidden{ display:none; }
+
+/* === AI / Human Probability Bars === */
+#probability-wrapper {
+    margin: 20px auto;
+    width: 90%;
+    max-width: 600px;
+    text-align: left;
+    padding: 15px;
+}
+
+.prob-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #08203a;
+    margin-bottom: 15px;
+}
+
+.prob-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+}
+
+.label {
+    width: 60px;
+    font-weight: bold;
+    color: #08203a;
+}
+
+.prob-bar-bg {
+    flex-grow: 1;
+    height: 18px;
+    background: rgba(108, 89, 98, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.prob-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00b3ff, #0066ff);
+    transition: width 0.8s ease;
+}
+
+/* === Alert Box === */
+#alert-box {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #ffcccc;
+    color: #a00000;
+    font-weight: 700;
+    border: 1px solid #ff4d4d;
+}
+
+.alert-hidden {
+    display: none;
+}
